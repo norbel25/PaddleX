@@ -6,7 +6,7 @@
   <title>PaddleX — Pickleball Court Booking, Player Ratings &amp; QR Match Scoring</title>
   <meta
     name="description"
-    content="PaddleX brings pickleball court booking, independent Solo and Duo player ratings, rankings, and QR-assisted match scoring together in one mobile platform."
+    content="PaddleX brings pickleball court booking, independent Solo and Duo player ratings integrated with DUPR, rankings, and QR-assisted match scoring together in one mobile platform."
   >
   <meta name="theme-color" content="#120E2C">
 
@@ -14,7 +14,7 @@
   <meta property="og:title" content="PaddleX — Court Booking, Player Ratings &amp; QR Match Scoring">
   <meta
     property="og:description"
-    content="Book pickleball courts, track independent Solo &amp; Duo ratings and ranking progress, and let referees scan match QR codes to record official scores."
+    content="Book pickleball courts, track DUPR-integrated Solo &amp; Duo ratings and ranking progress, and let referees scan match QR codes to record official scores."
   >
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -121,7 +121,7 @@
         <div class="hero-copy">
           <p class="eyebrow-badge">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Built for Pickleball Players &amp; Referees
+            Built for Pickleball Players
           </p>
 
           <h1 class="hero-title">
@@ -129,7 +129,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            PaddleX brings court booking, independent Solo &amp; Duo player ratings, rankings, and QR-assisted match scoring together in one platform.
+            PaddleX brings court booking, independent Solo &amp; Duo player ratings integrated with DUPR, rankings, and QR-assisted match scoring together in one platform.
           </p>
 
           <div class="hero-actions">
@@ -156,6 +156,13 @@
                 <path d="M6 16V9M10 16V5M14 16v-4" stroke-linecap="round" />
               </svg>
               <span>Solo &amp; Duo Ratings</span>
+            </li>
+            <li class="pillar-chip">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10 2.5 16 5v4.5c0 3.7-2.6 6.8-6 8-3.4-1.2-6-4.3-6-8V5l6-2.5Z" />
+                <path d="m7.5 10 1.7 1.7 3.3-3.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Integrated with DUPR</span>
             </li>
             <li class="pillar-chip">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -200,7 +207,7 @@
 
                 <div class="phone-greeting">
                   <span class="phone-greeting-kicker">READY FOR MATCHDAY,</span>
-                  <span class="phone-greeting-name">ALEX</span>
+                  <span class="phone-greeting-name">JUAN</span>
                   <span class="phone-greeting-sub">LET&rsquo;S PLAY</span>
                 </div>
 
@@ -208,10 +215,10 @@
                 <div class="rating-preview-card pattern-dots-subtle">
                   <div class="rating-card-top">
                     <div class="avatar-row">
-                      <span class="avatar-lime">AR</span>
+                      <span class="avatar-lime">JD</span>
                       <div>
-                        <span class="player-name-mock">ALEX RIVERA</span>
-                        <span class="player-handle-mock">@sampleplayer &middot; Sample City</span>
+                        <span class="player-name-mock">JUAN DELA CRUZ</span>
+                        <span class="player-handle-mock">@JuanDelaCruz &middot; Sariaya, Quezon</span>
                       </div>
                     </div>
                     <span class="status-pill-dark">
@@ -220,7 +227,10 @@
                     </span>
                   </div>
 
-                  <div class="season-kicker">SEASON 2 &middot; INDEPENDENT RATINGS</div>
+                  <div class="season-kicker-row">
+                    <span class="season-kicker">SEASON 2 &middot; INDEPENDENT RATINGS</span>
+                    <span class="dupr-pill-mini">DUPR</span>
+                  </div>
 
                   <div class="hero-card-metrics">
                     <div class="metric-primary">
@@ -265,51 +275,67 @@
               <div class="phone-bottom-band">
                 <div class="quick-actions-row">
                   <div class="quick-tile quick-tile-dark">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CEFA05" stroke-width="1.8">
-                      <circle cx="9" cy="9" r="4" />
-                      <path d="m12 12 4 4" stroke-linecap="round" />
-                      <circle cx="15" cy="9" r="4" />
-                      <path d="m12 12-4 4" stroke-linecap="round" />
-                    </svg>
+                    <img src="assets/paddle_icon.png" alt="" width="20" height="20" decoding="async">
                     <span>NEW MATCH</span>
                   </div>
                   <div class="quick-tile quick-tile-light">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.8">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="4" y="4" width="6" height="6" rx="1" />
                       <rect x="14" y="4" width="6" height="6" rx="1" />
                       <rect x="4" y="14" width="6" height="6" rx="1" />
-                      <path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" stroke-linecap="round" />
+                      <path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" />
                     </svg>
                     <span>JOIN QR</span>
                   </div>
                   <div class="quick-tile quick-tile-light">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.8">
-                      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
-                      <circle cx="12" cy="11" r="2" />
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9.5" cy="8.5" r="3" />
+                      <path d="M4.5 18.5a5 5 0 0 1 10 0" />
+                      <path d="M15.5 6.2a2.5 2.5 0 0 1 0 4.6" />
+                      <path d="M17.5 14a4.2 4.2 0 0 1 2.5 4.5" />
                     </svg>
-                    <span>COURTS</span>
+                    <span>CLUBS</span>
                   </div>
                   <div class="quick-tile quick-tile-light">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.8">
-                      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke-linecap="round" />
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 8.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.8a1.7 1.7 0 0 0 0 3.4v1.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.8a1.7 1.7 0 0 0 0-3.4V8.5Z" />
+                      <path d="M12 7v2M12 11.5v1M12 15v2" />
                     </svg>
-                    <span>RANKINGS</span>
+                    <span>EVENTS</span>
                   </div>
                 </div>
 
                 <div class="phone-bottom-dock">
-                  <span class="dock-item dock-active">HOME</span>
-                  <span class="dock-item">COURTS</span>
-                  <span class="dock-center-orb">
-                    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#CEFA05" stroke-width="1.8">
-                      <circle cx="7.5" cy="7.5" r="3" />
-                      <path d="m10 10 3.5 3.5" stroke-linecap="round" />
-                      <circle cx="12.5" cy="7.5" r="3" />
-                      <path d="m10 10-3.5 3.5" stroke-linecap="round" />
+                  <span class="dock-item dock-active">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" />
                     </svg>
+                    <span>HOME</span>
                   </span>
-                  <span class="dock-item">RANKINGS</span>
-                  <span class="dock-item">PROFILE</span>
+                  <span class="dock-item">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+                      <circle cx="12" cy="11" r="2.2" />
+                    </svg>
+                    <span>COURTS</span>
+                  </span>
+                  <span class="dock-center-orb">
+                    <img src="assets/paddle_icon.png" alt="" width="24" height="24" decoding="async">
+                  </span>
+                  <span class="dock-item">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                      <path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+                    </svg>
+                    <span>RANKINGS</span>
+                  </span>
+                  <span class="dock-item">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                    <span>PROFILE</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -356,34 +382,60 @@
         </div>
 
         <div class="feature-visual">
-          <div class="mockup-shell mockup-lavender" role="img" aria-label="UI preview of PaddleX court booking cards showing nearby courts with open status and an upcoming schedule card.">
+          <div class="mockup-shell mockup-lavender" role="img" aria-label="UI preview of PaddleX Court Directory showing Quezon Smash Arena and Lucena Grand Pickle Center with open status and an upcoming booking schedule card.">
             <div class="mockup-shell-head">
-              <span class="mockup-app-heading">COURTS NEAR YOU</span>
+              <span class="mockup-app-heading">COURT DIRECTORY</span>
               <span class="ui-preview-badge">UI preview</span>
             </div>
 
+            <div class="court-filter-row" aria-hidden="true">
+              <span class="filter-chip filter-chip-active">ALL</span>
+              <span class="filter-chip">QUEZON</span>
+              <span class="filter-chip">BATANGAS</span>
+              <span class="filter-chip">LAGUNA</span>
+              <span class="filter-chip">METRO MANILA</span>
+            </div>
+
+            <div class="court-location-label">LUCENA CITY, QUEZON</div>
+
             <div class="court-cards-grid">
               <div class="court-card">
-                <div class="court-card-banner">
-                  <span class="lime-pill-mini">OPEN NOW</span>
-                  <span class="court-slot-info">4 Courts Open</span>
+                <div class="court-card-banner pattern-dots-subtle">
+                  <div class="court-banner-top">
+                    <span class="lime-pill-mini">OPEN NOW</span>
+                    <span class="court-count-badge">5</span>
+                  </div>
+                  <div class="court-banner-bottom">
+                    <span class="court-banner-title">QUEZON SMASH ARENA</span>
+                    <span class="court-rate-tag">&#8369;550<small>/hr</small></span>
+                  </div>
                 </div>
                 <div class="court-card-body">
-                  <span class="court-name">Northside Pickleball Center</span>
-                  <span class="court-meta">Indoor &middot; Sample District</span>
-                  <span class="court-action-chip">Reserve Slot</span>
+                  <span class="court-meta">Diversion Rd., Brgy. Domoit, Lucena City</span>
+                  <div class="court-stats-row">
+                    <span>&#9733; 4.9 &middot; 6:00 AM &ndash; 10:00 PM</span>
+                    <span>5 courts</span>
+                  </div>
                 </div>
               </div>
 
               <div class="court-card">
-                <div class="court-card-banner court-card-banner-alt">
-                  <span class="lime-pill-mini">OPEN NOW</span>
-                  <span class="court-slot-info">2 Courts Open</span>
+                <div class="court-card-banner court-card-banner-alt pattern-dots-subtle">
+                  <div class="court-banner-top">
+                    <span class="lime-pill-mini">OPEN NOW</span>
+                    <span class="court-count-badge">6</span>
+                  </div>
+                  <div class="court-banner-bottom">
+                    <span class="court-banner-title">LUCENA GRAND PICKLE CENTER</span>
+                    <span class="court-rate-tag">&#8369;500<small>/hr</small></span>
+                  </div>
                 </div>
                 <div class="court-card-body">
-                  <span class="court-name">Harbor View Courts</span>
-                  <span class="court-meta">Outdoor &middot; Waterfront</span>
-                  <span class="court-action-chip">Reserve Slot</span>
+                  <span class="court-meta">Quezon Ave. cor. Merchan St., Lucena City</span>
+                  <div class="court-stats-row">
+                    <span>&#9733; 4.8 &middot; 6:00 AM &ndash; 11:00 PM</span>
+                    <span>6 courts</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -395,7 +447,7 @@
               </div>
               <div class="schedule-info">
                 <span class="schedule-tag">UPCOMING BOOKING</span>
-                <span class="schedule-venue">Northside Pickleball Center</span>
+                <span class="schedule-venue">Quezon Smash Arena</span>
                 <span class="schedule-time">Court 2 &middot; 6:00 PM &ndash; 7:00 PM</span>
               </div>
               <span class="schedule-status">Confirmed</span>
@@ -409,10 +461,10 @@
     <section id="ratings" class="feature-section feature-surface-lavender">
       <div class="container feature-grid feature-grid-reversed">
         <div class="feature-copy">
-          <p class="section-eyebrow">Feature 02 &middot; Ratings &amp; Rankings</p>
-          <h2 class="section-title">Independent Solo &amp; Duo Ratings With Clear Ranking Progress</h2>
+          <p class="section-eyebrow">Feature 02 &middot; Ratings, Rankings &amp; DUPR</p>
+          <h2 class="section-title">Independent Solo &amp; Duo Ratings, Integrated With DUPR</h2>
           <p class="section-lead">
-            Singles and Doubles demand different strategies—so PaddleX keeps your <strong>SOLO</strong> and <strong>DUO</strong> ratings completely separate. Track your points, monitor progress toward ranking eligibility, and see when you unlock ranked status.
+            Singles and Doubles demand different strategies—so PaddleX keeps your <strong>SOLO</strong> and <strong>DUO</strong> ratings completely separate and integrated with <strong>DUPR</strong>. Track your points, monitor progress toward ranking eligibility, and see when you unlock ranked status.
           </p>
           <ul class="feature-points">
             <li>
@@ -422,6 +474,14 @@
                 </svg>
               </span>
               <span>Separate <strong>SOLO</strong> (Singles) and <strong>DUO</strong> (Doubles) rating tracks</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                </svg>
+              </span>
+              <span><strong>Integrated with DUPR</strong> to connect competitive rating progress</span>
             </li>
             <li>
               <span class="check-badge" aria-hidden="true">
@@ -443,17 +503,17 @@
         </div>
 
         <div class="feature-visual">
-          <div class="rating-showcase-wrapper" role="img" aria-label="Detailed breakdown of the PaddleX Season 2 Independent Ratings card showing Singles Solo at 500 of 600 points and Doubles Duo at 740 points with Ranked status.">
+          <div class="rating-showcase-wrapper" role="img" aria-label="Detailed breakdown of the PaddleX Season 2 Independent Ratings card for Juan Dela Cruz showing Singles Solo at 500 of 600 points, Doubles Duo at 740 points with Ranked status, and DUPR integration.">
             <div class="rating-breakdown-card pattern-dots-subtle">
               <div class="breakdown-top">
                 <div class="avatar-row">
-                  <span class="avatar-lime avatar-lime-lg">AR</span>
+                  <span class="avatar-lime avatar-lime-lg">JD</span>
                   <div>
-                    <span class="player-name-breakdown">ALEX RIVERA</span>
-                    <span class="player-handle-mock">@sampleplayer &middot; Sample City</span>
+                    <span class="player-name-breakdown">JUAN DELA CRUZ</span>
+                    <span class="player-handle-mock">@JuanDelaCruz &middot; Sariaya, Quezon</span>
                   </div>
                 </div>
-                <span class="ui-preview-badge ui-preview-dark">UI preview</span>
+                <span class="dupr-pill-badge">INTEGRATED WITH DUPR</span>
               </div>
 
               <div class="breakdown-season-row">
@@ -730,7 +790,7 @@
             </div>
             <h3 class="step-title">Track Your Rating</h3>
             <p class="step-desc">
-              Review your updated Season 2 Solo and Duo rating points, ranking eligibility progress, and ranked status.
+              Review your updated Season 2 Solo and Duo rating points, DUPR-integrated standing, ranking eligibility progress, and ranked status.
             </p>
           </li>
         </ol>
@@ -745,7 +805,7 @@
             <p class="cta-eyebrow">Get on Court With PaddleX</p>
             <h2 class="cta-title">Ready to Book Courts, Compete &amp; Track Your Rating?</h2>
             <p class="cta-lead">
-              Get PaddleX to combine court reservations, independent Solo &amp; Duo rankings, and QR-assisted referee match scoring in one place.
+              Get PaddleX to combine court reservations, DUPR-integrated Solo &amp; Duo rankings, and QR-assisted referee match scoring in one place.
             </p>
           </div>
           <div class="cta-actions">
@@ -773,7 +833,7 @@
             <span class="brand-wordmark brand-wordmark-light">Paddle<span>X</span></span>
           </a>
           <p class="footer-summary">
-            Court booking, independent Solo &amp; Duo player ratings, rankings, and QR-assisted match scoring together in one mobile platform.
+            Court booking, DUPR-integrated Solo &amp; Duo player ratings, rankings, and QR-assisted match scoring together in one mobile platform.
           </p>
         </div>
 

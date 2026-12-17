@@ -788,6 +788,44 @@ dialog::backdrop {
   transform: rotate(45deg);
 }
 
+.season-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.season-kicker-row .season-kicker {
+  margin-bottom: 0;
+}
+
+.dupr-pill-mini {
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lime);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.dupr-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lime);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
 .season-kicker {
   font-family: var(--font-display);
   font-size: 0.72rem;
@@ -903,9 +941,9 @@ dialog::backdrop {
 }
 
 .phone-bottom-band {
-  padding: 0.8rem 0.85rem 0.7rem;
+  padding: 0.8rem 0.85rem 1.05rem;
   display: grid;
-  gap: 0.85rem;
+  gap: 1.05rem;
 }
 
 .quick-actions-row {
@@ -917,14 +955,19 @@ dialog::backdrop {
 .quick-tile {
   display: grid;
   place-items: center;
-  gap: 0.28rem;
-  padding: 0.55rem 0.2rem;
-  border-radius: 0.8rem;
+  gap: 0.3rem;
+  padding: 0.65rem 0.2rem;
+  border-radius: 1.05rem;
   font-family: var(--font-display);
   font-size: 0.64rem;
   font-weight: 800;
   letter-spacing: 0.02em;
   text-align: center;
+}
+
+.quick-tile img {
+  display: block;
+  object-fit: contain;
 }
 
 .quick-tile-dark {
@@ -939,17 +982,25 @@ dialog::backdrop {
 }
 
 .phone-bottom-dock {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto 1fr 1fr;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.45rem 0.8rem;
+  padding: 0.45rem 0.55rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-navy);
-  color: var(--color-lavender-text);
+  color: #B8B2D8;
   font-family: var(--font-display);
-  font-size: 0.625rem;
+  font-size: 0.5625rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+  box-shadow: 0 10px 22px rgba(11, 8, 29, 0.28);
+}
+
+.dock-item {
+  display: grid;
+  justify-items: center;
+  gap: 0.14rem;
+  line-height: 1;
 }
 
 .dock-active {
@@ -959,11 +1010,18 @@ dialog::backdrop {
 .dock-center-orb {
   display: inline-grid;
   place-items: center;
-  inline-size: 1.9rem;
-  block-size: 1.9rem;
+  inline-size: 2.8rem;
+  block-size: 2.8rem;
+  margin-block: -0.55rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-indigo), var(--color-violet));
-  border: 2px solid var(--color-lavender-bg);
+  background: linear-gradient(145deg, #6E60F5 0%, #7C66FF 100%);
+  border: 3px solid var(--color-lavender-bg);
+  box-shadow: 0 6px 14px rgba(18, 14, 44, 0.28);
+}
+
+.dock-center-orb img {
+  display: block;
+  object-fit: contain;
 }
 
 /* ==========================================================================
@@ -1099,6 +1157,38 @@ dialog::backdrop {
   color: var(--color-lime);
 }
 
+.court-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-chip {
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.filter-chip-active {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-lime);
+}
+
+.court-location-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-muted);
+}
+
 .court-cards-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1116,21 +1206,81 @@ dialog::backdrop {
   overflow: clip;
   background-color: var(--color-white);
   border: 1px solid var(--color-border-light);
+  display: flex;
+  flex-direction: column;
 }
 
 .court-card-banner {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
-  min-block-size: 5.5rem;
+  gap: 1.5rem;
+  min-block-size: 6.75rem;
   padding: 0.85rem;
-  background: linear-gradient(155deg, #110D2B 0%, #31238B 55%, #4E3EE0 100%);
+  background-color: #1A1347;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.1) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, #110D2D 0%, #271B6A 52%, #4832C2 100%);
+  background-size: 14px 14px, 100% 100%;
   color: var(--color-white);
 }
 
 .court-card-banner-alt {
-  background: linear-gradient(155deg, #140F34 0%, #2B1F76 55%, #5C46ED 100%);
+  background-color: #1A1347;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.1) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, #110D2D 0%, #271B6A 52%, #4832C2 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+.court-banner-top,
+.court-banner-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.court-banner-bottom {
+  align-items: flex-end;
+}
+
+.court-count-badge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-inline-size: 1.6rem;
+  block-size: 1.35rem;
+  padding-inline: 0.45rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(18, 14, 44, 0.72);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.court-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+}
+
+.court-rate-tag {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-white);
+}
+
+.court-rate-tag small {
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .lime-pill-mini {
@@ -1145,40 +1295,28 @@ dialog::backdrop {
   letter-spacing: 0.04em;
 }
 
-.court-slot-info {
-  align-self: end;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
 .court-card-body {
-  padding: 0.875rem;
+  padding: 0.85rem;
   display: grid;
-  gap: 0.3rem;
-}
-
-.court-name {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--color-navy);
+  gap: 0.35rem;
+  flex: 1;
+  align-content: space-between;
 }
 
 .court-meta {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--color-ink-muted);
 }
 
-.court-action-chip {
-  justify-self: start;
-  margin-top: 0.35rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-lavender-bg);
-  color: var(--color-indigo);
-  font-size: 0.75rem;
-  font-weight: 700;
+.court-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-navy);
 }
 
 .schedule-preview-card {
@@ -1316,6 +1454,7 @@ dialog::backdrop {
   border-radius: var(--radius-lg);
   padding: 1rem;
   display: grid;
+  align-content: start;
   gap: 0.65rem;
 }
 
@@ -1454,7 +1593,8 @@ dialog::backdrop {
   background-color: var(--color-lavender-bg);
   border: 1px solid var(--color-border-light);
   display: grid;
-  gap: 0.45rem;
+  align-content: start;
+  gap: 0.55rem;
 }
 
 .role-card p {
@@ -1464,6 +1604,7 @@ dialog::backdrop {
 
 .role-tag {
   justify-self: start;
+  align-self: start;
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-lime);
@@ -1473,6 +1614,7 @@ dialog::backdrop {
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  line-height: 1.2;
 }
 
 .role-tag-navy {
