@@ -57,20 +57,25 @@
         </button>
       </nav>
 
-      <button
-        type="button"
-        id="menu-toggle"
-        class="menu-toggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
-      >
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <line x1="4" y1="6" x2="20" y2="6" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="18" x2="20" y2="18" />
-        </svg>
-      </button>
+      <div class="header-mobile-actions">
+        <button type="button" class="btn btn-primary btn-xs mobile-header-cta" data-download-trigger>
+          Get App
+        </button>
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -902,6 +907,7 @@
     aria-labelledby="download-modal-title"
   >
     <div class="modal-card">
+      <span class="modal-sheet-handle" aria-hidden="true"></span>
       <div class="modal-header">
         <span class="modal-kicker" id="modal-kicker">PADDLEX APP ACCESS</span>
         <button
