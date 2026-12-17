@@ -204,12 +204,8 @@ document.addEventListener("DOMContentLoaded", () => {
     modalTitle.textContent = `${label} Pending`;
     modalDesc.replaceChildren(
       document.createTextNode(
-        `This placeholder link does not point to a live URL yet. Set "${configKey}" in `
-      ),
-      Object.assign(document.createElement("code"), { textContent: "APP_CONFIG" }),
-      document.createTextNode(" inside "),
-      Object.assign(document.createElement("code"), { textContent: "script.js" }),
-      document.createTextNode(" when your official URL or email is ready.")
+        `The ${label} link is not yet available. Please check back later or reach out to us via the contact channels in the footer for updates.`
+      )
     );
     modalContactJump.hidden = true;
 
