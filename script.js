@@ -186,15 +186,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       modalKicker.textContent = "PADDLEX APP ACCESS";
       modalTitle.textContent = "Store Links Coming Soon";
-      modalDesc.replaceChildren(
-        document.createTextNode(
-          "Official Apple App Store and Google Play download links are not published yet. Configure live URLs in "
-        ),
-        Object.assign(document.createElement("code"), { textContent: "APP_CONFIG" }),
-        document.createTextNode(" inside "),
-        Object.assign(document.createElement("code"), { textContent: "script.js" }),
-        document.createTextNode(" once approved.")
-      );
+      modalDesc.textContent =
+        "This is a placeholder dialog. Official PaddleX store links will be available here once the app is launched. In the meantime, you can reach out to us via the contact channels in the footer for updates.";
 
       modalStoreLinks.appendChild(createStoreRow("Apple App Store", ""));
       modalStoreLinks.appendChild(createStoreRow("Google Play", ""));
