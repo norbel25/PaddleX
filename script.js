@@ -282,4 +282,72 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   });
+
+  /* ------------------------------------------------------------------------
+     5. Sticky Header Elevation on Scroll
+     ------------------------------------------------------------------------ */
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    const syncHeaderScroll = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    syncHeaderScroll();
+    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Smooth Scroll-Triggered Section & Card Reveals
+     ------------------------------------------------------------------------ */
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!reducedMotionQuery.matches && "IntersectionObserver" in window) {
+    const revealTargets = document.querySelectorAll(
+      ".feature-copy, .feature-visual, .section-header-center, .step-card, .cta-banner, .footer-brand-col, .footer-col"
+    );
+
+    if (revealTargets.length > 0) {
+      document.documentElement.classList.add("has-scroll-reveal");
+
+      // Apply subtle stagger within multi-card grids
+      document.querySelectorAll(".steps-grid .step-card").forEach((card, index) => {
+        card.style.setProperty("--reveal-delay", `${index * 80}ms`);
+      });
+      document.querySelectorAll(".footer-grid > *").forEach((col, index) => {
+        col.style.setProperty("--reveal-delay", `${index * 60}ms`);
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          rootMargin: "0px 0px -6% 0px",
+          threshold: 0.08,
+        }
+      );
+
+      revealTargets.forEach((target) => {
+        target.classList.add("reveal-target");
+        const rect = target.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          target.classList.add("is-visible");
+        } else {
+          revealObserver.observe(target);
+        }
+      });
+
+      reducedMotionQuery.addEventListener("change", (event) => {
+        if (event.matches) {
+          document.documentElement.classList.remove("has-scroll-reveal");
+          revealTargets.forEach((target) => target.classList.add("is-visible"));
+          revealObserver.disconnect();
+        }
+      });
+    }
+  }
 });

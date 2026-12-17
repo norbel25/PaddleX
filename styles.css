@@ -271,6 +271,12 @@ code {
   background-color: rgba(234, 231, 250, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border-light);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(234, 231, 250, 0.97);
+  box-shadow: 0 10px 28px rgba(18, 14, 44, 0.1);
 }
 
 .header-inner {
@@ -2520,5 +2526,66 @@ dialog::backdrop {
   .menu-toggle:active,
   .icon-close-btn:active {
     transform: scale(0.98);
+  }
+}
+
+/* ==========================================================================
+   Smooth Scroll Transitions & Scroll-Driven Animations
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroFloatIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .hero-visual .phone-frame {
+    animation: heroFloatIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .has-scroll-reveal .reveal-target {
+    --reveal-delay: 0ms;
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
+      transform 0.64s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+    will-change: opacity, transform;
+  }
+
+  .has-scroll-reveal .reveal-target.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -1px;
+      block-size: 3px;
+      background: linear-gradient(90deg, var(--color-indigo) 0%, var(--color-lime) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: headerScrollProgress linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+
+    @keyframes headerScrollProgress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
   }
 }
