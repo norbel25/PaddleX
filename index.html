@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaddleX — Pickleball Court Booking, Player Ratings &amp; QR Match Scoring</title>
+  <meta
+    name="description"
+    content="PaddleX brings pickleball court booking, independent Solo and Duo player ratings, rankings, and QR-assisted match scoring together in one mobile platform."
+  >
+  <meta name="theme-color" content="#120E2C">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="PaddleX — Court Booking, Player Ratings &amp; QR Match Scoring">
+  <meta
+    property="og:description"
+    content="Book pickleball courts, track independent Solo &amp; Duo ratings and ranking progress, and let referees scan match QR codes to record official scores."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Brand Favicon -->
+  <link rel="icon" type="image/png" href="assets/paddleX_logo.png">
+
+  <!-- Google Fonts: Barlow Condensed + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- 1. Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="PaddleX home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/paddleX_logo.png" alt="" width="40" height="40" decoding="async">
+        </span>
+        <span class="brand-wordmark">Paddle<span>X</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-sm" data-download-trigger>
+          Download App
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Top-Layer Dialog) -->
+  <dialog
+    id="mobile-nav-drawer"
+    class="mobile-drawer"
+    closedby="any"
+    aria-labelledby="mobile-drawer-title"
+  >
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span id="mobile-drawer-title" class="brand-wordmark brand-wordmark-light">Paddle<span>X</span></span>
+        <button
+          type="button"
+          id="menu-close"
+          class="icon-close-btn icon-close-light"
+          aria-label="Close navigation menu"
+          autofocus
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#features" class="mobile-nav-link" data-drawer-link>Features</a></li>
+          <li><a href="#how-it-works" class="mobile-nav-link" data-drawer-link>How It Works</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-drawer-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-primary btn-block" data-download-trigger data-drawer-close>
+          Download App
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <!-- 2. Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-badge">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Built for Pickleball Players &amp; Referees
+          </p>
+
+          <h1 class="hero-title">
+            Court Booking, Ratings &amp; QR Scoring in One App
+          </h1>
+
+          <p class="hero-subtitle">
+            PaddleX brings court booking, independent Solo &amp; Duo player ratings, rankings, and QR-assisted match scoring together in one platform.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-download-trigger>
+              Download App
+            </button>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">
+              See How It Works
+            </a>
+          </div>
+
+          <ul class="hero-pillars" aria-label="Confirmed platform capabilities">
+            <li class="pillar-chip">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="13" rx="2" />
+                <line x1="3" y1="8" x2="17" y2="8" />
+                <line x1="7" y1="2.5" x2="7" y2="5.5" />
+                <line x1="13" y1="2.5" x2="13" y2="5.5" />
+              </svg>
+              <span>Court Booking</span>
+            </li>
+            <li class="pillar-chip">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 16V9M10 16V5M14 16v-4" stroke-linecap="round" />
+              </svg>
+              <span>Solo &amp; Duo Ratings</span>
+            </li>
+            <li class="pillar-chip">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="5" height="5" rx="1" />
+                <rect x="12" y="3" width="5" height="5" rx="1" />
+                <rect x="3" y="12" width="5" height="5" rx="1" />
+                <path d="M12 12h2v2h-2zM15 15h2v2h-2zM15 12h2M12 16h2" stroke-linecap="round" />
+              </svg>
+              <span>QR Match Scoring</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-lime-backdrop pattern-dots-light" aria-hidden="true"></div>
+
+          <!-- Stylized Smartphone Preview inspired by real PaddleX UI -->
+          <div class="phone-frame" role="img" aria-label="Stylized preview of the PaddleX app showing Season 2 Independent Ratings for Solo and Duo, and New Match or Join QR actions.">
+            <div class="phone-screen">
+              <div class="phone-top-band pattern-dots-light">
+                <div class="phone-status-bar">
+                  <span class="phone-emblem">
+                    <img src="assets/paddleX_logo.png" alt="" width="28" height="28" decoding="async">
+                  </span>
+                  <div class="phone-top-icons">
+                    <span class="phone-circle-icon">
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="#120E2C" stroke-width="1.6">
+                        <rect x="2" y="2" width="4" height="4" rx="0.5" />
+                        <rect x="10" y="2" width="4" height="4" rx="0.5" />
+                        <rect x="2" y="10" width="4" height="4" rx="0.5" />
+                        <path d="M10 10h2v2h-2zM13 13h1v1h-1z" />
+                      </svg>
+                    </span>
+                    <span class="phone-circle-icon">
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="#120E2C" stroke-width="1.6">
+                        <path d="M8 2.5a3.5 3.5 0 0 1 3.5 3.5v2.5l1.2 1.8H3.3L4.5 8.5V6A3.5 3.5 0 0 1 8 2.5Z" />
+                        <path d="M6.8 12.2a1.3 1.3 0 0 0 2.4 0" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="phone-greeting">
+                  <span class="phone-greeting-kicker">READY FOR MATCHDAY,</span>
+                  <span class="phone-greeting-name">ALEX</span>
+                  <span class="phone-greeting-sub">LET&rsquo;S PLAY</span>
+                </div>
+
+                <!-- Season 2 Rating Card -->
+                <div class="rating-preview-card pattern-dots-subtle">
+                  <div class="rating-card-top">
+                    <div class="avatar-row">
+                      <span class="avatar-lime">AR</span>
+                      <div>
+                        <span class="player-name-mock">ALEX RIVERA</span>
+                        <span class="player-handle-mock">@sampleplayer &middot; Sample City</span>
+                      </div>
+                    </div>
+                    <span class="status-pill-dark">
+                      <span class="diamond-dot"></span>
+                      UNRANKED
+                    </span>
+                  </div>
+
+                  <div class="season-kicker">SEASON 2 &middot; INDEPENDENT RATINGS</div>
+
+                  <div class="hero-card-metrics">
+                    <div class="metric-primary">
+                      <span class="metric-big">500</span>
+                      <div class="metric-label-stack">
+                        <span class="metric-mode-lime">SOLO</span>
+                        <span class="metric-sub-white">600+ TO RANK</span>
+                      </div>
+                    </div>
+                    <div class="metric-secondary">
+                      <div>
+                        <span class="metric-mid-lime">740</span>
+                        <span class="metric-tiny-label">DUO (RANKED)</span>
+                      </div>
+                      <div>
+                        <span class="metric-mid-white">600</span>
+                        <span class="metric-tiny-label">ELIGIBILITY</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="segmented-bar" aria-hidden="true">
+                    <span class="seg seg-filled"></span>
+                    <span class="seg seg-filled"></span>
+                    <span class="seg seg-filled"></span>
+                    <span class="seg seg-filled"></span>
+                    <span class="seg seg-filled"></span>
+                    <span class="seg seg-filled"></span>
+                    <span class="seg seg-filled"></span>
+                    <span class="seg seg-filled"></span>
+                    <span class="seg"></span>
+                    <span class="seg"></span>
+                  </div>
+
+                  <div class="rating-card-foot">
+                    <span>SOLO 500 &middot; DUO 740</span>
+                    <span class="foot-lime">NEED 100 PTS</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-bottom-band">
+                <div class="quick-actions-row">
+                  <div class="quick-tile quick-tile-dark">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CEFA05" stroke-width="1.8">
+                      <circle cx="9" cy="9" r="4" />
+                      <path d="m12 12 4 4" stroke-linecap="round" />
+                      <circle cx="15" cy="9" r="4" />
+                      <path d="m12 12-4 4" stroke-linecap="round" />
+                    </svg>
+                    <span>NEW MATCH</span>
+                  </div>
+                  <div class="quick-tile quick-tile-light">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.8">
+                      <rect x="4" y="4" width="6" height="6" rx="1" />
+                      <rect x="14" y="4" width="6" height="6" rx="1" />
+                      <rect x="4" y="14" width="6" height="6" rx="1" />
+                      <path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" stroke-linecap="round" />
+                    </svg>
+                    <span>JOIN QR</span>
+                  </div>
+                  <div class="quick-tile quick-tile-light">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.8">
+                      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+                      <circle cx="12" cy="11" r="2" />
+                    </svg>
+                    <span>COURTS</span>
+                  </div>
+                  <div class="quick-tile quick-tile-light">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#120E2C" stroke-width="1.8">
+                      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke-linecap="round" />
+                    </svg>
+                    <span>RANKINGS</span>
+                  </div>
+                </div>
+
+                <div class="phone-bottom-dock">
+                  <span class="dock-item dock-active">HOME</span>
+                  <span class="dock-item">COURTS</span>
+                  <span class="dock-center-orb">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#CEFA05" stroke-width="1.8">
+                      <circle cx="7.5" cy="7.5" r="3" />
+                      <path d="m10 10 3.5 3.5" stroke-linecap="round" />
+                      <circle cx="12.5" cy="7.5" r="3" />
+                      <path d="m10 10-3.5 3.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="dock-item">RANKINGS</span>
+                  <span class="dock-item">PROFILE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Feature 1 — Court Booking -->
+    <section id="features" class="feature-section feature-surface-white">
+      <div class="container feature-grid">
+        <div class="feature-copy">
+          <p class="section-eyebrow">Feature 01 &middot; Court Booking</p>
+          <h2 class="section-title">Find &amp; Reserve Pickleball Courts Without the Hassle</h2>
+          <p class="section-lead">
+            Skip scattered group chats and disconnected booking sheets. PaddleX lets players browse available courts, see open slots at a glance, and reserve court time right from the app.
+          </p>
+          <ul class="feature-points">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                </svg>
+              </span>
+              <span>Discover nearby pickleball courts and check open availability quickly</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                </svg>
+              </span>
+              <span>View venue details, court status, and available time windows clearly</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                </svg>
+              </span>
+              <span>Keep upcoming court reservations organized in your match schedule</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-visual">
+          <div class="mockup-shell mockup-lavender" role="img" aria-label="UI preview of PaddleX court booking cards showing nearby courts with open status and an upcoming schedule card.">
+            <div class="mockup-shell-head">
+              <span class="mockup-app-heading">COURTS NEAR YOU</span>
+              <span class="ui-preview-badge">UI preview</span>
+            </div>
+
+            <div class="court-cards-grid">
+              <div class="court-card">
+                <div class="court-card-banner">
+                  <span class="lime-pill-mini">OPEN NOW</span>
+                  <span class="court-slot-info">4 Courts Open</span>
+                </div>
+                <div class="court-card-body">
+                  <span class="court-name">Northside Pickleball Center</span>
+                  <span class="court-meta">Indoor &middot; Sample District</span>
+                  <span class="court-action-chip">Reserve Slot</span>
+                </div>
+              </div>
+
+              <div class="court-card">
+                <div class="court-card-banner court-card-banner-alt">
+                  <span class="lime-pill-mini">OPEN NOW</span>
+                  <span class="court-slot-info">2 Courts Open</span>
+                </div>
+                <div class="court-card-body">
+                  <span class="court-name">Harbor View Courts</span>
+                  <span class="court-meta">Outdoor &middot; Waterfront</span>
+                  <span class="court-action-chip">Reserve Slot</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="schedule-preview-card">
+              <div class="schedule-date-box">
+                <span class="schedule-month">SAT</span>
+                <span class="schedule-day">18</span>
+              </div>
+              <div class="schedule-info">
+                <span class="schedule-tag">UPCOMING BOOKING</span>
+                <span class="schedule-venue">Northside Pickleball Center</span>
+                <span class="schedule-time">Court 2 &middot; 6:00 PM &ndash; 7:00 PM</span>
+              </div>
+              <span class="schedule-status">Confirmed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Feature 2 — Solo & Duo Ratings and Rankings -->
+    <section id="ratings" class="feature-section feature-surface-lavender">
+      <div class="container feature-grid feature-grid-reversed">
+        <div class="feature-copy">
+          <p class="section-eyebrow">Feature 02 &middot; Ratings &amp; Rankings</p>
+          <h2 class="section-title">Independent Solo &amp; Duo Ratings With Clear Ranking Progress</h2>
+          <p class="section-lead">
+            Singles and Doubles demand different strategies—so PaddleX keeps your <strong>SOLO</strong> and <strong>DUO</strong> ratings completely separate. Track your points, monitor progress toward ranking eligibility, and see when you unlock ranked status.
+          </p>
+          <ul class="feature-points">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                </svg>
+              </span>
+              <span>Separate <strong>SOLO</strong> (Singles) and <strong>DUO</strong> (Doubles) rating tracks</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                </svg>
+              </span>
+              <span>Visual progress bar showing exact points remaining to reach the ranking threshold</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                </svg>
+              </span>
+              <span>Instant visibility into <strong>Unranked</strong> and <strong>Ranked</strong> Season 2 eligibility</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-visual">
+          <div class="rating-showcase-wrapper" role="img" aria-label="Detailed breakdown of the PaddleX Season 2 Independent Ratings card showing Singles Solo at 500 of 600 points and Doubles Duo at 740 points with Ranked status.">
+            <div class="rating-breakdown-card pattern-dots-subtle">
+              <div class="breakdown-top">
+                <div class="avatar-row">
+                  <span class="avatar-lime avatar-lime-lg">AR</span>
+                  <div>
+                    <span class="player-name-breakdown">ALEX RIVERA</span>
+                    <span class="player-handle-mock">@sampleplayer &middot; Sample City</span>
+                  </div>
+                </div>
+                <span class="ui-preview-badge ui-preview-dark">UI preview</span>
+              </div>
+
+              <div class="breakdown-season-row">
+                <span class="season-kicker">SEASON 2 &middot; INDEPENDENT RATINGS</span>
+                <span class="status-pill-dark">
+                  <span class="diamond-dot"></span>
+                  SOLO UNRANKED &middot; DUO RANKED
+                </span>
+              </div>
+
+              <div class="subratings-grid">
+                <!-- Singles / Solo Card -->
+                <div class="subrating-panel">
+                  <div class="subrating-title">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#CEFA05" stroke-width="1.8">
+                      <circle cx="11.5" cy="7.5" r="4.5" />
+                      <path d="M8.2 10.8 4 15" stroke-linecap="round" stroke-width="2.2" />
+                    </svg>
+                    <span>SOLO &middot; SINGLES</span>
+                  </div>
+
+                  <div class="subrating-numbers">
+                    <div>
+                      <span class="big-score">500</span>
+                      <span class="score-caption">RATING POINTS</span>
+                    </div>
+                    <div class="score-divider"></div>
+                    <div>
+                      <span class="target-caption">TO RANK</span>
+                      <span class="target-score">600</span>
+                    </div>
+                  </div>
+
+                  <div class="progress-track">
+                    <span class="progress-fill progress-fill-solo"></span>
+                  </div>
+
+                  <div class="progress-meta">
+                    <span>500 / 600</span>
+                    <span class="progress-pct">83.3%</span>
+                  </div>
+
+                  <div class="eligibility-pill">
+                    <span>100 points remaining</span>
+                  </div>
+                </div>
+
+                <!-- Doubles / Duo Card -->
+                <div class="subrating-panel">
+                  <div class="subrating-title">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#CEFA05" stroke-width="1.8">
+                      <circle cx="7.5" cy="7.5" r="3.5" />
+                      <path d="m10 10 3.5 3.5" stroke-linecap="round" />
+                      <circle cx="12.5" cy="7.5" r="3.5" />
+                      <path d="m10 10-3.5 3.5" stroke-linecap="round" />
+                    </svg>
+                    <span>DUO &middot; DOUBLES</span>
+                  </div>
+
+                  <div class="subrating-numbers">
+                    <div>
+                      <span class="big-score">740</span>
+                      <span class="score-caption">RATING POINTS</span>
+                    </div>
+                    <div class="score-divider"></div>
+                    <div>
+                      <span class="target-caption">TO RANK</span>
+                      <span class="target-score">600</span>
+                    </div>
+                  </div>
+
+                  <div class="progress-track">
+                    <span class="progress-fill progress-fill-duo"></span>
+                  </div>
+
+                  <div class="progress-meta">
+                    <span>740 / 600</span>
+                    <span class="progress-pct">123.3%</span>
+                  </div>
+
+                  <div class="eligibility-pill eligibility-pill-ranked">
+                    <span class="ranked-check">
+                      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="#120E2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 6.2 5 8.7 9.5 3.8" />
+                      </svg>
+                    </span>
+                    <span>Ranked</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Feature 3 — QR-Assisted Match Scoring -->
+    <section id="qr-scoring" class="feature-section feature-surface-white">
+      <div class="container feature-grid">
+        <div class="feature-copy">
+          <p class="section-eyebrow">Feature 03 &middot; QR-Assisted Match Scoring</p>
+          <h2 class="section-title">Show Your Match QR. Referees Record the Official Score.</h2>
+          <p class="section-lead">
+            Competitive games stay fair and effortless to log. Players connect to a match using its QR code, and a court referee scans that QR code to manually record the official match score.
+          </p>
+
+          <div class="role-cards">
+            <div class="role-card">
+              <span class="role-tag">For Players</span>
+              <p>Generate a match or scan <strong>Join QR</strong> to link participants before stepping onto the court.</p>
+            </div>
+            <div class="role-card">
+              <span class="role-tag role-tag-navy">For Referees</span>
+              <p>Scan the match QR code and <strong>manually enter the official final score</strong> to update competitive standings.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-visual">
+          <div class="qr-visual-stage" role="img" aria-label="Stylized PaddleX Match QR preview card paired with a 3-step Referee Scoring summary card.">
+            <div class="qr-phone-card pattern-dots-dark">
+              <div class="qr-card-header">
+                <span class="lime-pill-mini">MATCH QR</span>
+                <span class="ui-preview-badge ui-preview-dark">UI preview</span>
+              </div>
+
+              <div class="qr-white-box">
+                <svg viewBox="0 0 120 120" width="132" height="132" fill="none" aria-hidden="true">
+                  <!-- Top-left finder -->
+                  <rect x="6" y="6" width="32" height="32" rx="5" stroke="#120E2C" stroke-width="5" />
+                  <rect x="15" y="15" width="14" height="14" rx="2" fill="#120E2C" />
+                  <!-- Top-right finder -->
+                  <rect x="82" y="6" width="32" height="32" rx="5" stroke="#120E2C" stroke-width="5" />
+                  <rect x="91" y="15" width="14" height="14" rx="2" fill="#120E2C" />
+                  <!-- Bottom-left finder -->
+                  <rect x="6" y="82" width="32" height="32" rx="5" stroke="#120E2C" stroke-width="5" />
+                  <rect x="15" y="91" width="14" height="14" rx="2" fill="#120E2C" />
+                  <!-- Stylized decorative data modules -->
+                  <rect x="48" y="8" width="8" height="8" rx="1.5" fill="#120E2C" />
+                  <rect x="62" y="8" width="10" height="8" rx="1.5" fill="#4E3EE0" />
+                  <rect x="48" y="22" width="12" height="8" rx="1.5" fill="#120E2C" />
+                  <rect x="66" y="22" width="8" height="14" rx="1.5" fill="#120E2C" />
+                  <rect x="8" y="48" width="10" height="10" rx="1.5" fill="#120E2C" />
+                  <rect x="24" y="48" width="14" height="8" rx="1.5" fill="#4E3EE0" />
+                  <rect x="8" y="64" width="16" height="8" rx="1.5" fill="#120E2C" />
+                  <rect x="30" y="62" width="8" height="12" rx="1.5" fill="#120E2C" />
+                  <!-- Center brand accent -->
+                  <rect x="46" y="46" width="28" height="28" rx="7" fill="#120E2C" />
+                  <path d="M53 53L57 53L67 67L63 67Z" fill="#CEFA05" />
+                  <path d="M63 53L67 53L57 67L53 67Z" fill="#CEFA05" />
+                  <!-- Bottom-right decorative modules -->
+                  <rect x="82" y="48" width="10" height="10" rx="1.5" fill="#120E2C" />
+                  <rect x="98" y="48" width="14" height="8" rx="1.5" fill="#120E2C" />
+                  <rect x="82" y="64" width="16" height="8" rx="1.5" fill="#4E3EE0" />
+                  <rect x="104" y="62" width="10" height="14" rx="1.5" fill="#120E2C" />
+                  <rect x="48" y="84" width="12" height="8" rx="1.5" fill="#120E2C" />
+                  <rect x="66" y="84" width="8" height="14" rx="1.5" fill="#120E2C" />
+                  <rect x="48" y="100" width="8" height="14" rx="1.5" fill="#4E3EE0" />
+                  <rect x="62" y="104" width="14" height="10" rx="1.5" fill="#120E2C" />
+                  <rect x="84" y="84" width="14" height="14" rx="2.5" fill="#120E2C" />
+                  <rect x="104" y="84" width="10" height="10" rx="1.5" fill="#120E2C" />
+                  <rect x="84" y="104" width="10" height="10" rx="1.5" fill="#4E3EE0" />
+                  <rect x="100" y="102" width="14" height="12" rx="1.5" fill="#120E2C" />
+                </svg>
+                <span class="qr-match-code">SOLO MATCH &middot; COURT 02</span>
+              </div>
+
+              <div class="qr-footer-bar">
+                <span>Ready for referee scan</span>
+              </div>
+            </div>
+
+            <div class="referee-step-card">
+              <div class="referee-head">
+                <span class="referee-badge">REFEREE SCORING</span>
+                <span class="referee-score-pill">11 &ndash; 8</span>
+              </div>
+              <ol class="referee-steps">
+                <li>
+                  <span class="ref-num">1</span>
+                  <span>Scan player match QR code</span>
+                </li>
+                <li>
+                  <span class="ref-num">2</span>
+                  <span>Manually record official score</span>
+                </li>
+                <li>
+                  <span class="ref-num">3</span>
+                  <span>Confirm result to update ratings</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How It Works -->
+    <section id="how-it-works" class="how-section feature-surface-lavender">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="section-eyebrow">How It Works</p>
+          <h2 class="section-title">From Court Booking to Verified Ratings in Four Steps</h2>
+          <p class="section-lead">
+            A straightforward flow designed for everyday pickleball sessions and officiated matches alike.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="3" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                  <line x1="8" y1="3" x2="8" y2="7" />
+                  <line x1="16" y1="3" x2="16" y2="7" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Book a Court</h3>
+            <p class="step-desc">
+              Find available pickleball courts, choose an open time window, and reserve your slot directly in PaddleX.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="9" r="4.5" />
+                  <path d="m12.2 12.2 4.8 4.8" />
+                  <circle cx="15" cy="9" r="4.5" />
+                  <path d="m11.8 12.2-4.8 4.8" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Play Your Match</h3>
+            <p class="step-desc">
+              Step onto the court for Singles (<strong>SOLO</strong>) or Doubles (<strong>DUO</strong>) play and display your match QR code.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="6" height="6" rx="1" />
+                  <rect x="14" y="4" width="6" height="6" rx="1" />
+                  <rect x="4" y="14" width="6" height="6" rx="1" />
+                  <path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Referee Scans QR &amp; Scores</h3>
+            <p class="step-desc">
+              A referee scans your match QR code and manually records the official final score inside the app.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number">04</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 21h8M12 17v4" />
+                  <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                  <path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Track Your Rating</h3>
+            <p class="step-desc">
+              Review your updated Season 2 Solo and Duo rating points, ranking eligibility progress, and ranked status.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Final CTA Banner -->
+    <section class="cta-section feature-surface-white">
+      <div class="container">
+        <div class="cta-banner pattern-dots-dark">
+          <div class="cta-content">
+            <p class="cta-eyebrow">Get on Court With PaddleX</p>
+            <h2 class="cta-title">Ready to Book Courts, Compete &amp; Track Your Rating?</h2>
+            <p class="cta-lead">
+              Get PaddleX to combine court reservations, independent Solo &amp; Duo rankings, and QR-assisted referee match scoring in one place.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-download-trigger>
+              Download App
+            </button>
+            <a href="#contact" class="btn btn-ghost-light btn-lg">
+              Contact &amp; Updates
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand-link footer-brand-link" aria-label="Back to top of PaddleX">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/paddleX_logo.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+            </span>
+            <span class="brand-wordmark brand-wordmark-light">Paddle<span>X</span></span>
+          </a>
+          <p class="footer-summary">
+            Court booking, independent Solo &amp; Duo player ratings, rankings, and QR-assisted match scoring together in one mobile platform.
+          </p>
+        </div>
+
+        <nav class="footer-col" aria-label="Product sections">
+          <h2 class="footer-heading">Platform</h2>
+          <ul class="footer-links">
+            <li><a href="#features">Court Booking</a></li>
+            <li><a href="#ratings">Solo &amp; Duo Ratings</a></li>
+            <li><a href="#qr-scoring">QR Match Scoring</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Contact &amp; Social</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="#contact" data-config-link="contactEmail" data-placeholder-label="Official Contact Email">
+                Contact Email <span class="placeholder-tag">Placeholder</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" data-config-link="socialFacebookUrl" data-placeholder-label="Official Facebook Page">
+                Facebook <span class="placeholder-tag">Placeholder</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" data-config-link="socialInstagramUrl" data-placeholder-label="Official Instagram Profile">
+                Instagram <span class="placeholder-tag">Placeholder</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Legal</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="#contact" data-config-link="privacyPolicyUrl" data-placeholder-label="Privacy Policy">
+                Privacy Policy <span class="placeholder-tag">Placeholder</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" data-config-link="termsUrl" data-placeholder-label="Terms of Service">
+                Terms of Service <span class="placeholder-tag">Placeholder</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PaddleX. All rights reserved.</p>
+        <p class="footer-config-note">
+          Official store links and contact channels are currently marked as placeholders pending launch.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Download & Placeholder Modal Dialog -->
+  <dialog
+    id="download-modal"
+    class="app-modal"
+    closedby="any"
+    aria-labelledby="download-modal-title"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-kicker" id="modal-kicker">PADDLEX APP ACCESS</span>
+        <button
+          type="button"
+          id="modal-close-x"
+          class="icon-close-btn icon-close-dark"
+          aria-label="Close dialog"
+          autofocus
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="download-modal-title" class="modal-title">Store Links Coming Soon</h2>
+      <p id="download-modal-desc" class="modal-body">
+        Official Apple App Store and Google Play links are not published yet. Configure live URLs in <code>APP_CONFIG</code> inside <code>script.js</code> when ready for launch.
+      </p>
+
+      <div id="modal-store-links" class="modal-store-status"></div>
+
+      <div class="modal-actions">
+        <a href="#contact" id="modal-contact-jump" class="btn btn-secondary">
+          Go to Contact
+        </a>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-primary">
+            Close
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
